@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,'Noto Sans Thai',system-ui,sans-serif;background:#EDEAE3;color:#17150F;-webkit-font-smoothing:antialiased}
+  input,textarea,button{font-family:inherit}
+  input:focus,textarea:focus{outline:none}
+  .pp-scroll::-webkit-scrollbar{width:0;height:0}
+  @keyframes pp-pulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+  @keyframes pp-spin{to{transform:rotate(360deg)}}
+  @keyframes pp-up{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes pp-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes pp-fade{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:28px 0;background:radial-gradient(120% 90% at 50% -10%,#F6F4EF 0%,#E7E3DA 60%,#DED9CF 100%)">
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;max-width:560px;padding:72px 56px;display:flex;flex-direction:column;justify-content:center;gap:30px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="width:42px;height:42px;border-radius:12px;background:#17150F;display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div style="font-weight:800;font-size:21px;letter-spacing:-.02em">ParkPin</div>
+    </div>
+    <h1 style="font-size:46px;line-height:1.5;font-weight:800;letter-spacing:-.02em;margin:0;max-width:13ch">{{ txt.d_title }}</h1>
+    <p style="font-size:17px;line-height:1.9;color:#57534A;margin:0;max-width:42ch">{{ txt.d_sub }}</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:6px">
+      <div style="display:flex;gap:13px;align-items:flex-start">
+        <div style="width:38px;height:38px;flex:none;border-radius:11px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f1t }}</div><div style="font-size:13.5px;color:#8B867B;line-height:1.85">{{ txt.f1d }}</div></div>
+      </div>
+      <div style="display:flex;gap:13px;align-items:flex-start">
+        <div style="width:38px;height:38px;flex:none;border-radius:11px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></div>
+        <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f2t }}</div><div style="font-size:13.5px;color:#8B867B;line-height:1.85">{{ txt.f2d }}</div></div>
+      </div>
+      <div style="display:flex;gap:13px;align-items:flex-start">
+        <div style="width:38px;height:38px;flex:none;border-radius:11px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="#C23E0E" stroke="#C23E0E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+        <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f3t }}</div><div style="font-size:13.5px;color:#8B867B;line-height:1.85">{{ txt.f3d }}</div></div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:#A39E92;line-height:1.85;margin-top:8px">{{ txt.d_note }}</div>
+  </div>
+  </sc-if>
+
+  <div style="width:100%;max-width:402px;height:min(844px,calc(100vh - 56px));background:#F6F4EF;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 90px -30px rgba(23,21,15,.45);overflow:hidden;border-radius:30px">
+
+    <!-- status bar -->
+    <div style="height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px;font-weight:600;color:#17150F">
+      <span>16:42</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <svg width="17" height="13" viewBox="0 0 24 24" fill="#17150F" aria-hidden="true"><path d="M12 4C7 4 2.7 6 0 9l12 14L24 9c-2.7-3-7-5-12-5Z" opacity=".0"/><path d="M1 9.5C4 6.5 7.8 5 12 5s8 1.5 11 4.5"/><circle cx="12" cy="18" r="2.4"/></svg>
+        <svg width="22" height="12" viewBox="0 0 26 13" aria-hidden="true"><rect x="1" y="1" width="21" height="11" rx="3" fill="none" stroke="#17150F" stroke-width="1.4" opacity=".5"/><rect x="3" y="3" width="15" height="7" rx="1.5" fill="#17150F"/><rect x="23.4" y="4" width="2" height="5" rx="1" fill="#17150F" opacity=".5"/></svg>
+      </div>
+    </div>
+
+    <!-- header -->
+    <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 18px 14px">
+      <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goBack }}" aria-label="{{ txt.back }}" style="display:flex;align-items:center;gap:7px;border:none;background:transparent;padding:8px 8px 8px 0;cursor:pointer;color:#17150F;font-size:15px;font-weight:600">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>{{ txt.headerBackLabel }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ showBrand }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:9px">
+          <div style="width:34px;height:34px;border-radius:10px;background:#17150F;display:flex;align-items:center;justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div style="font-weight:800;font-size:18px;letter-spacing:-.02em">ParkPin</div>
+        </div>
+      </sc-if>
+      <div style="display:flex;align-items:center;background:#EAE6DD;border-radius:999px;padding:3px">
+        <button onClick="{{ setThai }}" aria-label="ภาษาไทย" style="{{ langThStyle }}">TH</button>
+        <button onClick="{{ setEng }}" aria-label="English" style="{{ langEnStyle }}">EN</button>
+      </div>
+    </div>
+
+    <div class="pp-scroll" style="flex:1;overflow-y:auto;position:relative">
+
+    <!-- ===================== ONBOARDING ===================== -->
+    <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:8px 24px 40px;display:flex;flex-direction:column;min-height:100%">
+        <div style="height:228px;border-radius:22px;position:relative;overflow:hidden;background:#E4E0D6;margin-top:6px">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,#D6D2C6 30px 31px),repeating-linear-gradient(90deg,transparent 0 34px,#DBD7CB 34px 35px)"></div>
+          <div style="position:absolute;left:0;right:0;top:54%;height:22px;transform:translateY(-50%);background:#F6F4EF"></div>
+          <div style="position:absolute;top:0;bottom:0;left:34%;width:18px;background:#F6F4EF"></div>
+          <div style="position:absolute;left:66%;top:30%;width:14px;height:14px;border-radius:50%;background:#3B82F6;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25);transform:translate(-50%,-50%)"></div>
+          <div style="position:absolute;left:38%;top:62%;transform:translate(-50%,-100%)">
+            <div style="position:absolute;left:50%;bottom:-4px;width:30px;height:30px;border-radius:50%;background:#FF5A1F;transform:translate(-50%,0);animation:pp-pulse 2s ease-out infinite"></div>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="#FF5A1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" style="position:relative;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/></svg>
+          </div>
+        </div>
+        <h1 style="font-size:30px;line-height:1.5;font-weight:800;letter-spacing:-.02em;margin:26px 0 0">{{ txt.ob_title }}</h1>
+        <p style="font-size:15.5px;line-height:1.9;color:#57534A;margin:12px 0 0">{{ txt.ob_sub }}</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+          <div style="display:flex;gap:13px;align-items:center">
+            <div style="width:42px;height:42px;flex:none;border-radius:12px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f1t }}</div><div style="font-size:13px;color:#8B867B;line-height:1.85">{{ txt.f1d }}</div></div>
+          </div>
+          <div style="display:flex;gap:13px;align-items:center">
+            <div style="width:42px;height:42px;flex:none;border-radius:12px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></div>
+            <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f2t }}</div><div style="font-size:13px;color:#8B867B;line-height:1.85">{{ txt.f2d }}</div></div>
+          </div>
+          <div style="display:flex;gap:13px;align-items:center">
+            <div style="width:42px;height:42px;flex:none;border-radius:12px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#C23E0E" stroke="#C23E0E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+            <div><div style="font-weight:600;font-size:15px;line-height:1.5">{{ txt.f3t }}</div><div style="font-size:13px;color:#8B867B;line-height:1.85">{{ txt.f3d }}</div></div>
+          </div>
+        </div>
+        <div style="flex:1"></div>
+        <button onClick="{{ startApp }}" style="margin-top:28px;width:100%;height:60px;border:none;border-radius:17px;background:#FF5A1F;color:#fff;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px -8px rgba(255,90,31,.65)">
+          <span>{{ txt.ob_cta }}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <div style="text-align:center;font-size:12.5px;color:#A39E92;margin-top:14px;line-height:1.85">{{ txt.ob_perm }}</div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== EMPTY ===================== -->
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:30px 24px 130px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%;justify-content:center">
+        <div style="width:96px;height:96px;border-radius:28px;background:#EAE6DD;display:flex;align-items:center;justify-content:center;border:1px dashed #CFC9BC">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h2 style="font-size:22px;font-weight:700;line-height:1.5;margin:24px 0 0">{{ txt.empty_title }}</h2>
+        <p style="font-size:14.5px;line-height:1.9;color:#8B867B;margin:11px 0 0;max-width:30ch">{{ txt.empty_sub }}</p>
+      </div>
+    </sc-if>
+
+    <!-- ===================== HOME ===================== -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:4px 18px 130px">
+
+        <sc-if value="{{ showReminder }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:11px;background:#17150F;color:#F6F4EF;border-radius:15px;padding:13px 15px;margin-bottom:16px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <div style="font-size:13px;line-height:1.7;flex:1">{{ reminderText }}</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C23E0E;margin:6px 0 12px">{{ txt.parked_now }}</div>
+          <div style="background:#fff;border-radius:22px;padding:14px;box-shadow:0 10px 30px -16px rgba(23,21,15,.35);border:1px solid #EFEBE2">
+            <!-- map -->
+            <div style="position:relative;height:158px;border-radius:15px;overflow:hidden;background:#ECEAE3">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 26px,#DBD7CD 26px 27px),repeating-linear-gradient(90deg,transparent 0 30px,#E2DED4 30px 31px)"></div>
+              <div style="position:absolute;left:0;right:0;top:52%;height:18px;transform:translateY(-50%);background:#fff"></div>
+              <div style="position:absolute;top:0;bottom:0;left:40%;width:15px;background:#fff"></div>
+              <svg width="100%" height="100%" viewBox="0 0 320 158" preserveAspectRatio="none" style="position:absolute;inset:0" aria-hidden="true"><path d="M88 118 C 150 118, 150 70, 200 60" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".85"/></svg>
+              <div style="position:absolute;left:27%;top:75%;width:13px;height:13px;border-radius:50%;background:#3B82F6;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%)"></div>
+              <div style="position:absolute;left:62%;top:38%;transform:translate(-50%,-100%)">
+                <div style="position:absolute;left:50%;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#FF5A1F;transform:translate(-50%,0);animation:pp-pulse 2s ease-out infinite"></div>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="#FF5A1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" style="position:relative;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/></svg>
+              </div>
+              <div style="position:absolute;left:10px;bottom:10px;background:rgba(23,21,15,.82);color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:8px;display:flex;align-items:center;gap:5px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>{{ activeDistance }}</div>
+            </div>
+            <div style="padding:15px 6px 6px">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+                <div style="font-size:19px;font-weight:700;line-height:1.45">{{ active.venue }}</div>
+                <div style="flex:none;display:flex;align-items:center;gap:5px;background:#FFF1EA;color:#C23E0E;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#FF5A1F;display:inline-block"></span>{{ txt.active_badge }}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px">
+                <div style="display:flex;align-items:center;gap:6px;background:#F2EFE8;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#57534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18 8.58 4.29a1 1 0 0 1 0 1.79l-8.58 4.29a2 2 0 0 1-1.66 0L2.59 8.26a1 1 0 0 1 0-1.79l8.58-4.29a2 2 0 0 1 1.66 0Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/></svg>{{ active.floor }}</div>
+                <div style="display:flex;align-items:center;gap:6px;background:#F2EFE8;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600">
+                  <span style="width:10px;height:10px;border-radius:3px;background:#EC4899;display:inline-block"></span>{{ active.zone }}</div>
+                <div style="display:flex;align-items:center;gap:6px;background:#F2EFE8;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600">{{ active.bay }}</div>
+              </div>
+              <div style="font-size:12.5px;color:#A39E92;margin-top:12px;line-height:1.85">{{ active.agoLine }} · {{ active.id }}</div>
+              <div style="display:flex;gap:10px;margin-top:14px">
+                <button onClick="{{ active.onNav }}" style="flex:1;height:54px;border:none;border-radius:15px;background:#FF5A1F;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px -8px rgba(255,90,31,.6)">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>{{ txt.navigate }}</button>
+                <button onClick="{{ active.onOpen }}" aria-label="{{ txt.details }}" style="width:54px;height:54px;flex:none;border-radius:15px;background:#F2EFE8;border:1px solid #E8E4DB;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#17150F">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ noActiveButHistory }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px dashed #D8D3C7;border-radius:18px;padding:18px;display:flex;gap:13px;align-items:center">
+            <div style="width:42px;height:42px;flex:none;border-radius:12px;background:#E7F3EC;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8E5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></div>
+            <div style="font-size:13.5px;line-height:1.85;color:#57534A">{{ txt.no_active }}</div>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:26px 4px 12px">
+          <div style="font-size:14px;font-weight:700">{{ txt.recent }}</div>
+          <div style="font-size:12.5px;color:#A39E92">{{ recentCountLabel }}</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <sc-for list="{{ recentSpots }}" as="spot" hint-placeholder-count="2">
+            <button onClick="{{ spot.onOpen }}" style="width:100%;text-align:left;display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #EFEBE2;border-radius:16px;padding:13px;cursor:pointer">
+              <div style="width:52px;height:52px;flex:none;border-radius:13px;background:#F2EFE8;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 5px,#E6E1D6 5px 6px)"></div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B867B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:relative" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:15px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ spot.venue }}</div>
+                <div style="font-size:12.5px;color:#8B867B;line-height:1.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ spot.subline }}</div>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                <sc-if value="{{ spot.isActive }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px;font-weight:700;color:#C23E0E;background:#FFF1EA;padding:3px 8px;border-radius:999px">{{ txt.active_badge }}</span></sc-if>
+                <sc-if value="{{ spot.isFound }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px;font-weight:700;color:#1E8E5B;background:#E7F3EC;padding:3px 8px;border-radius:999px;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E8E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.found_badge }}</span></sc-if>
+                <span style="font-size:11.5px;color:#A39E92">{{ spot.ago }}</span>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== DETAIL ===================== -->
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:0 0 130px">
+        <div style="position:relative;height:230px;background:#ECEAE3;margin:0 18px;border-radius:20px;overflow:hidden">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 28px,#DBD7CD 28px 29px),repeating-linear-gradient(90deg,transparent 0 32px,#E2DED4 32px 33px)"></div>
+          <div style="position:absolute;left:0;right:0;top:50%;height:20px;transform:translateY(-50%);background:#fff"></div>
+          <div style="position:absolute;top:0;bottom:0;left:42%;width:16px;background:#fff"></div>
+          <svg width="100%" height="100%" viewBox="0 0 360 230" preserveAspectRatio="none" style="position:absolute;inset:0" aria-hidden="true"><path d="M95 175 C 170 175, 165 100, 225 88" fill="none" stroke="#FF5A1F" stroke-width="3.4" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/></svg>
+          <div style="position:absolute;left:26%;top:76%;width:14px;height:14px;border-radius:50%;background:#3B82F6;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);transform:translate(-50%,-50%)"></div>
+          <div style="position:absolute;left:62%;top:40%;transform:translate(-50%,-100%)">
+            <div style="position:absolute;left:50%;bottom:-2px;width:30px;height:30px;border-radius:50%;background:#FF5A1F;transform:translate(-50%,0);animation:pp-pulse 2s ease-out infinite"></div>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="#FF5A1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" style="position:relative;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/></svg>
+          </div>
+        </div>
+
+        <div style="padding:20px 24px 0">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:24px;font-weight:800;line-height:1.45;letter-spacing:-.01em">{{ detail.venue }}</div>
+              <div style="font-size:13px;color:#8B867B;margin-top:5px;line-height:1.8">{{ detail.savedAtAbs }}</div>
+            </div>
+            <sc-if value="{{ detail.isActive }}" hint-placeholder-val="{{ true }}"><div style="flex:none;display:flex;align-items:center;gap:5px;background:#FFF1EA;color:#C23E0E;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px"><span style="width:7px;height:7px;border-radius:50%;background:#FF5A1F;display:inline-block"></span>{{ txt.active_badge }}</div></sc-if>
+            <sc-if value="{{ detail.isFound }}" hint-placeholder-val="{{ false }}"><div style="flex:none;display:flex;align-items:center;gap:5px;background:#E7F3EC;color:#1E8E5B;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1E8E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.found_badge }}</div></sc-if>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px">
+            <div style="background:#fff;border:1px solid #EFEBE2;border-radius:15px;padding:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#8B867B;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18 8.58 4.29a1 1 0 0 1 0 1.79l-8.58 4.29a2 2 0 0 1-1.66 0L2.59 8.26a1 1 0 0 1 0-1.79l8.58-4.29a2 2 0 0 1 1.66 0Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/></svg>{{ txt.floor }}</div>
+              <div style="font-size:18px;font-weight:700;margin-top:7px;line-height:1.45">{{ detail.floor }}</div>
+            </div>
+            <div style="background:#fff;border:1px solid #EFEBE2;border-radius:15px;padding:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#8B867B;font-weight:600"><span style="width:11px;height:11px;border-radius:3px;background:#EC4899;display:inline-block"></span>{{ txt.zone }}</div>
+              <div style="font-size:18px;font-weight:700;margin-top:7px;line-height:1.45">{{ detail.zone }}</div>
+            </div>
+            <div style="background:#fff;border:1px solid #EFEBE2;border-radius:15px;padding:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#8B867B;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6"/></svg>{{ txt.bay }}</div>
+              <div style="font-size:18px;font-weight:700;margin-top:7px;line-height:1.45">{{ detail.bay }}</div>
+            </div>
+            <div style="background:#fff;border:1px solid #EFEBE2;border-radius:15px;padding:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#8B867B;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2l.64-2.54a6 6 0 0 0-.22-3.94l-.7-1.62A3 3 0 0 0 17.92 7H6.08a3 3 0 0 0-2.8 1.9l-.7 1.62a6 6 0 0 0-.22 3.94L3 17h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>{{ txt.vehicle }}</div>
+              <div style="font-size:18px;font-weight:700;margin-top:7px;line-height:1.45">{{ detail.vehicleLine }}</div>
+            </div>
+          </div>
+
+          <!-- photo -->
+          <div style="margin-top:14px">
+            <div style="font-size:12px;color:#8B867B;font-weight:600;margin-bottom:8px">{{ txt.photo_label }}</div>
+            <sc-if value="{{ detail.photo }}" hint-placeholder-val="{{ true }}">
+              <div style="position:relative;height:170px;border-radius:15px;overflow:hidden;background:#D9D4C9">
+                <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#D2CCBF 0 16px,#CBC5B7 16px 32px)"></div>
+                <div style="position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);background:#BCB6A7"></div>
+                <div style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;color:#7C7667;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.7"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C7667" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>{{ detail.photoCaption }}</div>
+                <div style="position:absolute;left:10px;bottom:10px;background:rgba(23,21,15,.78);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;padding:4px 8px;border-radius:7px">{{ detail.photoStamp }}</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ detail.noPhoto }}" hint-placeholder-val="{{ false }}">
+              <div style="height:74px;border-radius:15px;border:1px dashed #D8D3C7;display:flex;align-items:center;justify-content:center;gap:9px;color:#A39E92;font-size:13.5px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>{{ txt.no_photo }}</div>
+            </sc-if>
+          </div>
+
+          <!-- note -->
+          <div style="margin-top:14px;background:#fff;border:1px solid #EFEBE2;border-radius:15px;padding:15px">
+            <div style="font-size:12px;color:#8B867B;font-weight:600">{{ txt.note }}</div>
+            <div style="font-size:14.5px;line-height:1.9;margin-top:7px">{{ detail.note }}</div>
+          </div>
+
+          <!-- meta / proof -->
+          <div style="margin-top:14px;background:#17150F;color:#CFC9BC;border-radius:15px;padding:16px;font-family:ui-monospace,Menlo,monospace">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0"><span style="color:#8B867B">{{ txt.recordid }}</span><span style="color:#F6F4EF">{{ detail.id }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #2A2820"><span style="color:#8B867B">{{ txt.coords }}</span><span style="color:#F6F4EF">{{ detail.coords }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #2A2820"><span style="color:#8B867B">{{ txt.gps_source }}</span><span style="color:#F6F4EF">{{ detail.gpsSource }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #2A2820"><span style="color:#8B867B">{{ txt.last_edit }}</span><span style="color:#F6F4EF">{{ detail.editedAbs }}</span></div>
+          </div>
+
+          <!-- actions -->
+          <sc-if value="{{ detail.isActive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ detail.onNav }}" style="margin-top:18px;width:100%;height:58px;border:none;border-radius:16px;background:#FF5A1F;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 9px 22px -8px rgba(255,90,31,.6)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>{{ txt.navigate }}</button>
+            <button onClick="{{ detail.onFound }}" style="margin-top:11px;width:100%;height:52px;border:1px solid #CDE6D6;border-radius:16px;background:#E7F3EC;color:#1E8E5B;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E8E5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.mark_found }}</button>
+          </sc-if>
+
+          <div style="display:flex;gap:11px;margin-top:11px">
+            <button onClick="{{ detail.onEdit }}" style="flex:1;height:50px;border:1px solid #E8E4DB;border-radius:14px;background:#fff;color:#17150F;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>{{ txt.edit }}</button>
+            <button onClick="{{ detail.onShare }}" aria-label="{{ txt.share }}" style="width:50px;height:50px;flex:none;border:1px solid #E8E4DB;border-radius:14px;background:#fff;color:#17150F;cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+            <button onClick="{{ detail.onDelete }}" aria-label="{{ txt.delete }}" style="width:50px;height:50px;flex:none;border:1px solid #F0D9D2;border-radius:14px;background:#fff;color:#C23E0E;cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== CREATE / EDIT ===================== -->
+    <sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:0 24px 150px">
+        <h1 style="font-size:24px;font-weight:800;line-height:1.45;margin:4px 0 0">{{ formTitle }}</h1>
+        <p style="font-size:13.5px;color:#8B867B;line-height:1.85;margin:8px 0 0">{{ txt.create_sub }}</p>
+
+        <!-- gps chip -->
+        <div style="margin-top:18px;border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;{{ gpsChipBg }}">
+          <sc-if value="{{ form.locating }}" hint-placeholder-val="{{ false }}">
+            <div style="width:24px;height:24px;border:2.5px solid #FFD3BF;border-top-color:#FF5A1F;border-radius:50%;animation:pp-spin .8s linear infinite;flex:none"></div>
+          </sc-if>
+          <sc-if value="{{ form.located }}" hint-placeholder-val="{{ true }}">
+            <div style="width:34px;height:34px;flex:none;border-radius:10px;background:#FFF1EA;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+          </sc-if>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:600;line-height:1.5">{{ gpsTitle }}</div>
+            <div style="font-size:12px;color:#8B867B;line-height:1.8;font-family:ui-monospace,Menlo,monospace">{{ gpsSub }}</div>
+          </div>
+          <sc-if value="{{ form.located }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ goError }}" style="flex:none;border:none;background:transparent;color:#C23E0E;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px">{{ txt.gps_problem }}</button>
+          </sc-if>
+        </div>
+
+        <!-- photo capture -->
+        <div style="margin-top:16px">
+          <div style="font-size:12.5px;font-weight:600;color:#57534A;margin-bottom:8px">{{ txt.photo_label }}</div>
+          <sc-if value="{{ form.photo }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;height:150px;border-radius:15px;overflow:hidden">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#D2CCBF 0 16px,#CBC5B7 16px 32px)"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:42px;transform:translateX(-50%);background:#BCB6A7"></div>
+              <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#7C7667;font-family:ui-monospace,Menlo,monospace;font-size:11px">{{ txt.photo_sample }}</div>
+              <button onClick="{{ removePhoto }}" aria-label="{{ txt.remove }}" style="position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(23,21,15,.78);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noFormPhoto }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ addPhoto }}" style="width:100%;height:88px;border:1.5px dashed #CFC9BC;border-radius:15px;background:#FCFBF8;color:#8B867B;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span style="font-size:13.5px;font-weight:600">{{ txt.photo_add }}</span>
+            </button>
+          </sc-if>
+        </div>
+
+        <!-- fields -->
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:15px">
+          <label style="display:block">
+            <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.venue }}</span>
+            <input name="venue" value="{{ form.venue }}" onChange="{{ onField }}" placeholder="{{ txt.ph_venue }}" style="margin-top:7px;width:100%;height:52px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:0 15px;font-size:15px;color:#17150F" />
+          </label>
+          <div style="display:flex;gap:12px">
+            <label style="flex:1">
+              <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.floor }}</span>
+              <input name="floor" value="{{ form.floor }}" onChange="{{ onField }}" placeholder="{{ txt.ph_floor }}" style="margin-top:7px;width:100%;height:52px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:0 15px;font-size:15px;color:#17150F" />
+            </label>
+            <label style="flex:1">
+              <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.zone }}</span>
+              <input name="zone" value="{{ form.zone }}" onChange="{{ onField }}" placeholder="{{ txt.ph_zone }}" style="margin-top:7px;width:100%;height:52px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:0 15px;font-size:15px;color:#17150F" />
+            </label>
+          </div>
+          <label style="display:block">
+            <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.bay }}</span>
+            <input name="bay" value="{{ form.bay }}" onChange="{{ onField }}" placeholder="{{ txt.ph_bay }}" style="margin-top:7px;width:100%;height:52px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:0 15px;font-size:15px;color:#17150F" />
+          </label>
+          <label style="display:block">
+            <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.vehicle }}</span>
+            <input name="vehicle" value="{{ form.vehicle }}" onChange="{{ onField }}" placeholder="{{ txt.ph_vehicle }}" style="margin-top:7px;width:100%;height:52px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:0 15px;font-size:15px;color:#17150F" />
+          </label>
+          <label style="display:block">
+            <span style="font-size:12.5px;font-weight:600;color:#57534A">{{ txt.note }}</span>
+            <textarea name="note" onChange="{{ onField }}" placeholder="{{ txt.ph_note }}" style="margin-top:7px;width:100%;height:84px;border:1px solid #E2DDD2;border-radius:13px;background:#fff;padding:13px 15px;font-size:15px;color:#17150F;resize:none;line-height:1.85">{{ form.note }}</textarea>
+          </label>
+        </div>
+
+        <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;display:flex;align-items:center;gap:9px;background:#FCEEE9;border:1px solid #F2D3C8;border-radius:13px;padding:13px 15px;color:#C23E0E;font-size:13px;line-height:1.7">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>{{ txt.err_validate }}</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===================== ERROR ===================== -->
+    <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:30px 26px 120px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%;justify-content:center">
+        <div style="width:92px;height:92px;border-radius:26px;background:#FCEEE9;display:flex;align-items:center;justify-content:center">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#C23E0E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h2 style="font-size:22px;font-weight:800;line-height:1.5;margin:24px 0 0">{{ txt.err_title }}</h2>
+        <p style="font-size:14.5px;line-height:1.9;color:#8B867B;margin:11px 0 0;max-width:32ch">{{ txt.err_sub }}</p>
+        <button onClick="{{ retryGps }}" style="margin-top:26px;width:100%;max-width:300px;height:56px;border:none;border-radius:16px;background:#FF5A1F;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>{{ txt.err_retry }}</button>
+        <button onClick="{{ manualSave }}" style="margin-top:12px;width:100%;max-width:300px;height:52px;border:1px solid #E8E4DB;border-radius:16px;background:#fff;color:#17150F;font-size:15px;font-weight:600;cursor:pointer">{{ txt.err_manual }}</button>
+        <button onClick="{{ goHome }}" style="margin-top:18px;border:none;background:transparent;color:#8B867B;font-size:13.5px;font-weight:600;cursor:pointer">{{ txt.err_home }}</button>
+      </div>
+    </sc-if>
+
+    </div>
+
+    <!-- FAB save (home/empty) -->
+    <sc-if value="{{ showFab }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 22px;background:linear-gradient(to top,#F6F4EF 62%,rgba(246,244,239,0))">
+        <button onClick="{{ goCreateNew }}" style="width:100%;height:62px;border:none;border-radius:18px;background:#FF5A1F;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 12px 28px -8px rgba(255,90,31,.65)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>{{ txt.save_spot }}</button>
+      </div>
+    </sc-if>
+
+    <!-- save bar (create) -->
+    <sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 22px;background:#F6F4EF;border-top:1px solid #E8E4DB;display:flex;gap:12px">
+        <button onClick="{{ cancelForm }}" style="width:96px;flex:none;height:58px;border:1px solid #E2DDD2;border-radius:16px;background:#fff;color:#57534A;font-size:15px;font-weight:600;cursor:pointer">{{ txt.cancel }}</button>
+        <button onClick="{{ saveSpot }}" style="flex:1;height:58px;border:none;border-radius:16px;background:#FF5A1F;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 9px 22px -8px rgba(255,90,31,.6)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ saveCta }}</button>
+      </div>
+    </sc-if>
+
+    <!-- NAV overlay -->
+    <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(23,21,15,.45)">
+        <button onClick="{{ closeNav }}" aria-label="{{ txt.close }}" style="flex:1;border:none;background:transparent;cursor:pointer"></button>
+        <div style="background:#F6F4EF;border-radius:26px 26px 0 0;padding:8px 22px 24px;animation:pp-sheet .32s cubic-bezier(.2,.8,.2,1)">
+          <div style="width:42px;height:5px;border-radius:3px;background:#D8D3C7;margin:8px auto 18px"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:20px;font-weight:800;line-height:1.45">{{ txt.nav_title }}</div>
+            <button onClick="{{ closeNav }}" aria-label="{{ txt.close }}" style="width:34px;height:34px;border-radius:50%;border:none;background:#EAE6DD;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#57534A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:9px;margin-top:14px">
+            <div style="font-size:36px;font-weight:800;color:#FF5A1F;letter-spacing:-.02em">{{ navDistance }}</div>
+            <div style="font-size:14px;color:#8B867B">{{ navWalkTime }}</div>
+          </div>
+          <div style="font-size:13.5px;color:#57534A;line-height:1.85;margin-top:4px">{{ navTarget }}</div>
+          <div style="display:flex;flex-direction:column;gap:0;margin-top:18px">
+            <sc-for list="{{ navSteps }}" as="step" hint-placeholder-count="3">
+              <div style="display:flex;gap:14px;align-items:flex-start;padding:11px 0">
+                <div style="width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:2px solid #FF5A1F;color:#C23E0E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{ step.n }}</div>
+                <div style="font-size:14px;line-height:1.85;padding-top:4px">{{ step.text }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ navArrived }}" style="margin-top:16px;width:100%;height:58px;border:none;border-radius:16px;background:#1E8E5B;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.arrived }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TOAST -->
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:18px;right:18px;bottom:96px;z-index:40;display:flex;align-items:center;gap:11px;background:#17150F;color:#F6F4EF;border-radius:14px;padding:14px 16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);animation:pp-up .3s ease">
+        <div style="width:24px;height:24px;flex:none;border-radius:50%;background:{{ toastIconBg }};display:flex;align-items:center;justify-content:center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div style="font-size:14px;line-height:1.6;flex:1">{{ toast }}</div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:402,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  T = {
+    th: {
+      back:'กลับ', headerBackLabel:'กลับ', details:'รายละเอียด', navigate:'นำทางกลับรถ',
+      save_spot:'บันทึกที่จอด', recent:'ประวัติล่าสุด', parked_now:'จอดอยู่ตอนนี้',
+      active_badge:'กำลังจอด', found_badge:'กลับถึงรถแล้ว',
+      d_title:'ไม่ต้องเดินวนหารถอีกต่อไป', d_sub:'ParkPin เก็บตำแหน่ง ชั้น โซน และรูปจุดสังเกตของที่จอด แล้วพาคุณเดินกลับไปหารถได้ในไม่กี่แตะ ออกแบบมาเพื่อใช้บนมือถือตอนเดินในห้างหรือสนามบิน', d_note:'พรีวิวบนเดสก์ท็อป — ตัวแอปจริงใช้งานบนมือถือ ลองกดปุ่มในหน้าจอด้านขวาได้เลย',
+      f1t:'บันทึกตำแหน่งแม่นยำ', f1d:'เก็บพิกัด GPS พร้อมชั้นและโซนในแตะเดียว',
+      f2t:'ถ่ายรูปจุดสังเกต', f2d:'กันลืมเสา ป้าย หรือลิฟต์ที่ใกล้รถที่สุด',
+      f3t:'นำทางเดินกลับ', f3d:'บอกระยะและทิศทางกลับไปหารถแบบทีละขั้น',
+      ob_title:'ไม่ต้องเดินวนหารถอีกต่อไป', ob_sub:'พอจอดรถเสร็จ แตะปุ่มเดียวเก็บตำแหน่ง ชั้น โซน และรูปจุดสังเกต เดี๋ยว ParkPin พาคุณกลับมาหารถเอง', ob_cta:'เริ่มใช้งาน', ob_perm:'ParkPin จะขอสิทธิ์ตำแหน่งเพื่อปักหมุดที่จอดให้แม่นยำ',
+      empty_title:'ยังไม่มีที่จอดที่บันทึกไว้', empty_sub:'พอจอดรถเสร็จ แตะปุ่มด้านล่างเพื่อเก็บตำแหน่ง ชั้น และรูปไว้ จะได้ไม่ต้องเดินหาตอนกลับ',
+      no_active:'ตอนนี้ไม่มีรถที่จอดอยู่ — แตะ “บันทึกที่จอด” ทันทีที่จอดรถครั้งต่อไป',
+      floor:'ชั้น', zone:'โซน', bay:'เสา / ช่องจอด', vehicle:'รถ', note:'โน้ตช่วยจำ',
+      photo_label:'รูปจุดสังเกต', no_photo:'ไม่ได้แนบรูปจุดสังเกตไว้',
+      recordid:'รหัสบันทึก', coords:'พิกัด GPS', gps_source:'ที่มาตำแหน่ง', last_edit:'แก้ไขล่าสุด',
+      mark_found:'ทำเครื่องหมายว่ากลับถึงรถแล้ว', edit:'แก้ไข', share:'แชร์ที่จอด', delete:'ลบ',
+      create_sub:'กรอกเท่าที่จำได้ ระบบเก็บพิกัดให้อัตโนมัติ ยิ่งมีรูปและโน้ต ยิ่งหาเจอง่าย',
+      gps_locating:'กำลังระบุตำแหน่ง…', gps_located:'ระบุตำแหน่งแล้ว', gps_problem:'เปิดไม่ได้?',
+      venue:'สถานที่', ph_venue:'เช่น เซ็นทรัลเวิลด์', ph_floor:'เช่น B2', ph_zone:'เช่น โซนชมพู',
+      ph_bay:'เช่น เสา B2-14', ph_vehicle:'เช่น Honda City สีขาว', ph_note:'เช่น ใกล้ลิฟต์แก้วฝั่ง Zen ตรงข้ามร้านกาแฟ',
+      photo_add:'แตะเพื่อถ่ายรูปจุดสังเกต', photo_sample:'ตัวอย่างรูปเสาที่จอด', remove:'ลบรูป',
+      cancel:'ยกเลิก', save_cta:'บันทึกที่จอด', save_edit:'บันทึกการแก้ไข',
+      err_validate:'ใส่ชั้นหรือโซนอย่างน้อยหนึ่งช่อง เพื่อให้หารถเจอตอนกลับ',
+      err_title:'เปิดตำแหน่งไม่ได้', err_sub:'ParkPin ต้องใช้ตำแหน่งเพื่อปักหมุดที่จอด ลองเปิดสิทธิ์ตำแหน่งในการตั้งค่าเครื่อง แล้วลองอีกครั้ง หรือกรอกที่จอดเองโดยไม่ใช้พิกัดก็ได้',
+      err_retry:'ลองระบุตำแหน่งอีกครั้ง', err_manual:'บันทึกเองโดยไม่ใช้พิกัด', err_home:'กลับหน้าหลัก',
+      nav_title:'เดินกลับไปหารถ', arrived:'ถึงรถแล้ว', close:'ปิด',
+      title_new:'บันทึกที่จอด', title_edit:'แก้ไขที่จอด',
+      t_saved:'บันทึกที่จอดเรียบร้อย', t_edited:'อัปเดตที่จอดแล้ว', t_deleted:'ลบที่จอดแล้ว', t_found:'เยี่ยม! กลับถึงรถเรียบร้อย', t_copied:'คัดลอกรายละเอียดที่จอดแล้ว',
+      recent_count:(n)=>n+' รายการ', subline:(s)=>[s.floor,s.zone].filter(Boolean).join(' · '),
+      walk:(m)=>'เดินประมาณ '+m,
+    },
+    en: {
+      back:'Back', headerBackLabel:'Back', details:'Details', navigate:'Navigate to car',
+      save_spot:'Save my spot', recent:'Recent spots', parked_now:'Parked now',
+      active_badge:'Active', found_badge:'Found',
+      d_title:'Never circle the lot again', d_sub:'ParkPin saves your spot, floor, zone and a landmark photo, then walks you back to your car in a couple of taps. Built for phones — for malls, airports and big garages.', d_note:'Desktop preview — the real app runs on your phone. Try the buttons in the screen on the right.',
+      f1t:'Pin your exact spot', f1d:'Capture GPS with floor and zone in one tap',
+      f2t:'Snap a landmark', f2d:'Never forget the pillar, sign or lift near your car',
+      f3t:'Walk back easily', f3d:'Step-by-step distance and direction back to the car',
+      ob_title:'Never circle the lot again', ob_sub:'Just parked? One tap saves your spot, floor, zone and a landmark photo. ParkPin walks you right back.', ob_cta:'Get started', ob_perm:'ParkPin asks for location access to pin your spot accurately.',
+      empty_title:'No parking saved yet', empty_sub:'Just parked? Tap below to save your spot, floor and a photo so you can find it on the way back.',
+      no_active:'No active parking right now — tap “Save my spot” the moment you park next time.',
+      floor:'Floor', zone:'Zone', bay:'Bay / pillar', vehicle:'Vehicle', note:'Memory note',
+      photo_label:'Landmark photo', no_photo:'No landmark photo attached',
+      recordid:'Record ID', coords:'GPS coordinates', gps_source:'Location source', last_edit:'Last edited',
+      mark_found:'Mark as found', edit:'Edit', share:'Share spot', delete:'Delete',
+      create_sub:'Fill in what you remember — location is captured automatically. A photo and note make it even easier to find.',
+      gps_locating:'Finding your location…', gps_located:'Location found', gps_problem:"Can't access?",
+      venue:'Place', ph_venue:'e.g. CentralWorld', ph_floor:'e.g. B2', ph_zone:'e.g. Pink Zone',
+      ph_bay:'e.g. Pillar B2-14', ph_vehicle:'e.g. White Honda City', ph_note:'e.g. Near the glass lift by Zen, opposite the coffee shop',
+      photo_add:'Tap to add a landmark photo', photo_sample:'Sample of your pillar photo', remove:'Remove photo',
+      cancel:'Cancel', save_cta:'Save spot', save_edit:'Save changes',
+      err_validate:'Add at least a floor or a zone so you can find the car later.',
+      err_title:"Can't access location", err_sub:'ParkPin needs location to pin your spot. Enable location access in your device settings and try again, or save the spot manually without coordinates.',
+      err_retry:'Try locating again', err_manual:'Save manually without GPS', err_home:'Back to home',
+      nav_title:'Walking back', arrived:"I'm at my car", close:'Close',
+      title_new:'Save parking', title_edit:'Edit parking',
+      t_saved:'Spot saved', t_edited:'Spot updated', t_deleted:'Spot deleted', t_found:'Nice — you found your car', t_copied:'Spot details copied',
+      recent_count:(n)=>n+(n===1?' spot':' spots'), subline:(s)=>[s.floor,s.zone].filter(Boolean).join(' · '),
+      walk:(m)=>'about '+m+' walk',
+    }
+  };
+
+  state = { lang:'th', screen:'onboarding', spots:[], activeId:null, navId:null, form:null, toast:null, vw:(typeof window!=='undefined'?window.innerWidth:402) };
+
+  componentDidMount(){
+    try {
+      const lang = localStorage.getItem('parkpin.lang'); if(lang) this.setState({lang});
+      const raw = localStorage.getItem('parkpin.spots');
+      const onb = localStorage.getItem('parkpin.onboarded');
+      const spots = raw ? JSON.parse(raw) : this.seed();
+      if(!raw) localStorage.setItem('parkpin.spots', JSON.stringify(spots));
+      this.setState({ spots, screen: onb ? 'home' : 'onboarding' });
+    } catch(e){ this.setState({ spots:this.seed() }); }
+    this._onResize = ()=>this.setState({vw:window.innerWidth});
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount(){ if(this._onResize) window.removeEventListener('resize', this._onResize); }
+
+  seed(){
+    const now = Date.now(), m=60000, h=3600000, d=86400000;
+    return [
+      { id:'PP-2606-0142', venue:{th:'เซ็นทรัลเวิลด์',en:'CentralWorld'}, floor:'B2', zone:{th:'โซนชมพู (Pink)',en:'Pink Zone'}, bay:'เสา B2-14', vehicle:'Honda City', color:{th:'ขาว',en:'White'}, note:{th:'ใกล้ลิฟต์แก้วฝั่ง Zen ตรงข้ามร้านกาแฟ เดินเข้าทางประตู 3',en:'Near the glass lift by Zen, opposite the coffee shop. Enter via door 3.'}, coords:'13.7466, 100.5396', gpsSource:{th:'GPS มือถือ (±6 ม.)',en:'Phone GPS (±6 m)'}, savedAt:now-42*m, editedAt:now-42*m, status:'active', photo:true, distanceM:180 },
+      { id:'PP-2606-0138', venue:{th:'สนามบินสุวรรณภูมิ (ลานจอดระยะยาว)',en:'Suvarnabhumi Airport (Long-stay)'}, floor:'ชั้น 4', zone:{th:'โซน C',en:'Zone C'}, bay:'แถว F-22', vehicle:'Toyota Yaris', color:{th:'เทา',en:'Grey'}, note:{th:'ใกล้ทางเชื่อมไปอาคารผู้โดยสาร ประตู 3 จำราคาบัตรจอดวันละ 140 บาท',en:'Near the skywalk to the terminal, gate 3. Parking is 140 THB/day.'}, coords:'13.6900, 100.7501', gpsSource:{th:'GPS มือถือ (±9 ม.)',en:'Phone GPS (±9 m)'}, savedAt:now-3*d, editedAt:now-3*d, status:'found', photo:true, distanceM:420 },
+      { id:'PP-2606-0129', venue:{th:'เซ็นทรัล ลาดพร้าว',en:'Central Ladprao'}, floor:'B1', zone:{th:'โซน A',en:'Zone A'}, bay:'ช่อง A-08', vehicle:'Mazda 2', color:{th:'แดง',en:'Red'}, note:{th:'ใกล้ทางออกซูเปอร์มาร์เก็ต Tops มีเสาเขียนเลข A8 ตัวใหญ่',en:'Near the Tops supermarket exit, big A8 sign on the pillar.'}, coords:'13.8161, 100.5612', gpsSource:{th:'GPS มือถือ (±5 ม.)',en:'Phone GPS (±5 m)'}, savedAt:now-8*d, editedAt:now-8*d, status:'found', photo:false, distanceM:95 }
+    ];
+  }
+
+  persist(spots){ try{ localStorage.setItem('parkpin.spots', JSON.stringify(spots)); }catch(e){} }
+  pick(v){ return (v && typeof v==='object' && !Array.isArray(v)) ? (v[this.state.lang] ?? v.th) : v; }
+
+  fmtAgo(ts){
+    const th = this.state.lang==='th';
+    const min = Math.max(0, Math.round((Date.now()-ts)/60000));
+    if(min<1) return th?'เมื่อสักครู่':'just now';
+    if(min<60) return th?(min+' นาทีที่แล้ว'):(min+' min ago');
+    const hr=Math.round(min/60); if(hr<24) return th?(hr+' ชั่วโมงที่แล้ว'):(hr+(hr===1?' hr ago':' hrs ago'));
+    const dd=Math.round(hr/24); return th?(dd+' วันที่แล้ว'):(dd+(dd===1?' day ago':' days ago'));
+  }
+  fmtSince(ts){
+    const th = this.state.lang==='th';
+    const min = Math.max(0, Math.round((Date.now()-ts)/60000));
+    if(min<60) return th?('จอดมาแล้ว '+min+' นาที'):('Parked '+min+' min ago');
+    const hr=Math.round(min/60); if(hr<24) return th?('จอดมาแล้ว '+hr+' ชั่วโมง'):('Parked '+hr+(hr===1?' hr ago':' hrs ago'));
+    const dd=Math.round(hr/24); return th?('จอดมาแล้ว '+dd+' วัน'):('Parked '+dd+(dd===1?' day ago':' days ago'));
+  }
+  fmtAbs(ts){
+    const dte=new Date(ts);
+    if(this.state.lang==='th'){
+      const mo=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][dte.getMonth()];
+      const hh=String(dte.getHours()).padStart(2,'0'), mm=String(dte.getMinutes()).padStart(2,'0');
+      return 'บันทึกเมื่อ '+dte.getDate()+' '+mo+' '+(dte.getFullYear()+543)+' · '+hh+':'+mm+' น.';
+    }
+    return 'Saved '+dte.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+' · '+dte.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  }
+  fmtAbsShort(ts){
+    const dte=new Date(ts);
+    if(this.state.lang==='th'){
+      const mo=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][dte.getMonth()];
+      return dte.getDate()+' '+mo+' '+(dte.getFullYear()+543)+', '+String(dte.getHours()).padStart(2,'0')+':'+String(dte.getMinutes()).padStart(2,'0');
+    }
+    return dte.toLocaleDateString('en-US',{day:'numeric',month:'short'})+', '+dte.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  }
+  fmtDist(mtr){ return this.state.lang==='th' ? (mtr+' ม.') : (mtr+' m'); }
+
+  showToast(text){ this.setState({toast:text}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
+
+  format(s){
+    const T=this.T[this.state.lang];
+    return {
+      id:s.id, raw:s,
+      venue:this.pick(s.venue), floor:s.floor, zone:this.pick(s.zone), bay:s.bay,
+      vehicle:s.vehicle, vehicleLine:[s.vehicle, this.pick(s.color)].filter(Boolean).join(' · '),
+      note:this.pick(s.note), coords:s.coords, gpsSource:this.pick(s.gpsSource),
+      ago:this.fmtAgo(s.savedAt), agoLine:this.fmtSince(s.savedAt),
+      savedAtAbs:this.fmtAbs(s.savedAt), editedAbs:this.fmtAbsShort(s.editedAt||s.savedAt),
+      subline:[s.floor,this.pick(s.zone),s.bay].filter(Boolean).join(' · '),
+      isActive:s.status==='active', isFound:s.status==='found',
+      photo:!!s.photo, noPhoto:!s.photo,
+      photoCaption:this.state.lang==='th'?'รูปจุดสังเกตที่จอด':'Your landmark photo',
+      photoStamp:this.fmtAbsShort(s.savedAt)+' · '+s.coords,
+      distText:this.fmtDist(s.distanceM||120),
+      onOpen:()=>this.setState({screen:'detail',activeId:s.id}),
+      onNav:()=>this.setState({navOpen:true,navId:s.id}),
+      onEdit:()=>this.openEdit(s),
+      onFound:()=>this.markFound(s.id),
+      onShare:()=>this.showToast(T.t_copied),
+      onDelete:()=>this.deleteSpot(s.id),
+    };
+  }
+
+  openEdit(s){
+    this.setState({ screen:'create', activeId:s.id, form:{ id:s.id, venue:this.pick(s.venue), floor:s.floor, zone:this.pick(s.zone), bay:s.bay, vehicle:[s.vehicle,this.pick(s.color)].filter(Boolean).join(' '), note:this.pick(s.note), photo:!!s.photo, located:true, locating:false, coords:s.coords, error:false, isEdit:true } });
+  }
+  goCreateNew(){
+    this.setState({ screen:'create', activeId:null, form:{ venue:'', floor:'', zone:'', bay:'', vehicle:'', note:'', photo:false, located:false, locating:true, coords:'—', error:false, isEdit:false } });
+    clearTimeout(this._gps);
+    this._gps=setTimeout(()=>{
+      this.setState(st=> st.form ? ({form:{...st.form, locating:false, located:true, coords:'13.7466, 100.5396', venue:st.form.venue||(st.lang==='th'?'เซ็นทรัลเวิลด์':'CentralWorld')}}) : {});
+    },1300);
+  }
+  onField(e){ const {name,value}=e.target; this.setState(st=>({form:{...st.form,[name]:value}})); }
+  addPhoto(){ this.setState(st=>({form:{...st.form,photo:true}})); }
+  removePhoto(){ this.setState(st=>({form:{...st.form,photo:false}})); }
+  cancelForm(){ this.setState({screen:this.state.spots.length?'home':'home', form:null}); }
+
+  saveSpot(){
+    const f=this.state.form; if(!f) return;
+    if(!f.floor.trim() && !f.zone.trim()){ this.setState({form:{...f,error:true}}); return; }
+    const now=Date.now();
+    let spots=this.state.spots.slice();
+    if(f.isEdit){
+      spots=spots.map(s=> s.id===f.id ? {...s, venue:f.venue, floor:f.floor, zone:f.zone, bay:f.bay, vehicle:f.vehicle, color:'', note:f.note, photo:f.photo, coords:f.coords, editedAt:now} : s);
+      this.persist(spots);
+      this.setState({spots, screen:'detail', activeId:f.id, form:null});
+      this.showToast(this.T[this.state.lang].t_edited);
+    } else {
+      const id='PP-'+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'}).split('/').reverse().join('').slice(0,4)+'-'+String(Math.floor(Math.random()*9000)+1000);
+      spots=spots.map(s=> s.status==='active'?{...s,status:'found'}:s);
+      const ns={ id, venue:f.venue||(this.state.lang==='th'?'ที่จอดไม่ระบุชื่อ':'Unnamed spot'), floor:f.floor, zone:f.zone, bay:f.bay, vehicle:f.vehicle, color:'', note:f.note||(this.state.lang==='th'?'—':'—'), coords:f.coords==='—'?(this.state.lang==='th'?'ไม่มีพิกัด':'No coordinates'):f.coords, gpsSource:f.coords==='—'?{th:'กรอกเอง',en:'Manual entry'}:{th:'GPS มือถือ (±6 ม.)',en:'Phone GPS (±6 m)'}, savedAt:now, editedAt:now, status:'active', photo:f.photo, distanceM:Math.floor(Math.random()*200)+80 };
+      spots.unshift(ns);
+      this.persist(spots);
+      this.setState({spots, screen:'detail', activeId:id, form:null});
+      this.showToast(this.T[this.state.lang].t_saved);
+    }
+  }
+
+  deleteSpot(id){
+    const spots=this.state.spots.filter(s=>s.id!==id);
+    this.persist(spots);
+    this.setState({spots, screen:'home', activeId:null});
+    this.showToast(this.T[this.state.lang].t_deleted);
+  }
+  markFound(id){
+    const spots=this.state.spots.map(s=> s.id===id?{...s,status:'found',editedAt:Date.now()}:s);
+    this.persist(spots);
+    this.setState({spots, navOpen:false, screen:'home'});
+    this.showToast(this.T[this.state.lang].t_found);
+  }
+
+  navStepsFor(s){
+    if(!s) return [];
+    const z=this.pick(s.zone), b=s.bay;
+    if(this.state.lang==='th') return [
+      {n:'1', text:'ออกจากลิฟต์/บันไดเลื่อนฝั่งทิศเหนือ แล้วเลี้ยวขวาเข้าลานจอด'},
+      {n:'2', text:'เดินตรงไปตาม'+(z?z:'โซนที่จอด')+'ประมาณ 60 เมตร ผ่านช่องจอดฝั่งซ้าย'},
+      {n:'3', text:'รถจอดอยู่ที่'+(b?b:'ช่องที่บันทึกไว้')+' ทางซ้ายมือ สังเกตรูปจุดสังเกตที่ถ่ายไว้'}
+    ];
+    return [
+      {n:'1', text:'Exit the lift/escalator on the north side and turn right into the lot.'},
+      {n:'2', text:'Walk straight along '+(z?z:'your zone')+' for about 60 m, past the bays on your left.'},
+      {n:'3', text:'Your car is at '+(b?b:'the saved bay')+' on your left — match it with your landmark photo.'}
+    ];
+  }
+
+  renderVals(){
+    const st=this.state, T=this.T[st.lang], lang=st.lang;
+    const fmtAll=st.spots.map(s=>this.format(s));
+    const active=fmtAll.find(s=>s.isActive)||null;
+    const recentSpots=fmtAll.filter(s=>!s.isActive);
+    const detail=fmtAll.find(s=>s.id===st.activeId)||null;
+    const navSpot=st.spots.find(s=>s.id===st.navId)||st.spots.find(s=>s.status==='active')||null;
+    const fnav=navSpot?this.format(navSpot):null;
+    const isDesktop=st.vw>=900;
+    const f=st.form;
+
+    const langSeg=(on)=>'border:none;cursor:pointer;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;'+(on?'background:#17150F;color:#fff':'background:transparent;color:#8B867B');
+
+    return {
+      txt:T, isDesktop, lang,
+      isOnboarding:st.screen==='onboarding',
+      isHome:st.screen==='home' && st.spots.length>0,
+      isEmpty:st.screen==='home' && st.spots.length===0,
+      isDetail:st.screen==='detail' && !!detail,
+      isCreate:st.screen==='create' && !!f,
+      isError:st.screen==='error',
+      showBack: st.screen==='detail' || st.screen==='create',
+      showBrand: st.screen!=='detail' && st.screen!=='create',
+      showFab: (st.screen==='home') && !st.navOpen,
+      hasActive:!!active, active,
+      noActiveButHistory: !active && recentSpots.length>0,
+      recentSpots, detail,
+      recentCountLabel: T.recent_count(recentSpots.length),
+      showReminder: !!active && st.screen==='home',
+      reminderText: active ? (lang==='th'? ('เตือนความจำ: รถจอดอยู่ที่ '+active.venue+' '+active.floor+' '+active.zone) : ('Reminder: your car is at '+active.venue+', '+active.floor+', '+active.zone)) : '',
+      activeDistance: active?active.distText:'',
+
+      // form
+      form:f||{venue:'',floor:'',zone:'',bay:'',vehicle:'',note:'',photo:false,located:false,locating:false},
+      noFormPhoto: f? !f.photo : true,
+      formTitle: f&&f.isEdit?T.title_edit:T.title_new,
+      saveCta: f&&f.isEdit?T.save_edit:T.save_cta,
+      formError: f? !!f.error : false,
+      gpsTitle: f&&f.locating ? T.gps_locating : T.gps_located,
+      gpsSub: f? (f.locating ? (lang==='th'?'กำลังอ่านสัญญาณ GPS…':'Reading GPS signal…') : (f.coords+'  ·  '+(f.coords==='—'||f.coords===(lang==='th'?'ไม่มีพิกัด':'No coordinates')?(lang==='th'?'ไม่มีพิกัด':'no coordinates'):(lang==='th'?'GPS ±6 ม.':'GPS ±6 m')))) : '',
+      gpsChipBg: f&&f.locating ? 'background:#FFF6F1;border:1px solid #FAE0D3' : 'background:#FFF1EA;border:1px solid #FAD9C9',
+
+      // nav
+      navOpen:!!st.navOpen,
+      navDistance: fnav?fnav.distText:'',
+      navWalkTime: fnav? T.walk(lang==='th'? Math.max(1,Math.round((navSpot.distanceM||120)/70))+' นาที' : Math.max(1,Math.round((navSpot.distanceM||120)/70))+' min') : '',
+      navTarget: fnav? (lang==='th'? ('ปลายทาง: '+fnav.venue+' · '+fnav.floor+' · '+fnav.zone) : ('Destination: '+fnav.venue+' · '+fnav.floor+' · '+fnav.zone)) : '',
+      navSteps:this.navStepsFor(navSpot),
+
+      toast:st.toast,
+      toastIconBg: '#1E8E5B',
+
+      // lang toggle styles
+      langThStyle:langSeg(lang==='th'),
+      langEnStyle:langSeg(lang==='en'),
+
+      // handlers
+      setThai:()=>{ this.setState({lang:'th'}); try{localStorage.setItem('parkpin.lang','th');}catch(e){} },
+      setEng:()=>{ this.setState({lang:'en'}); try{localStorage.setItem('parkpin.lang','en');}catch(e){} },
+      startApp:()=>{ try{localStorage.setItem('parkpin.onboarded','1');}catch(e){} this.setState({screen:'home'}); },
+      goBack:()=>{ if(st.screen==='create'){ this.cancelForm(); } else { this.setState({screen:'home',activeId:null}); } },
+      goHome:()=>this.setState({screen:'home',activeId:null,form:null}),
+      goCreateNew:()=>this.goCreateNew(),
+      onField:(e)=>this.onField(e),
+      addPhoto:()=>this.addPhoto(),
+      removePhoto:()=>this.removePhoto(),
+      cancelForm:()=>this.cancelForm(),
+      saveSpot:()=>this.saveSpot(),
+      goError:()=>this.setState({screen:'error',form:null}),
+      retryGps:()=>this.goCreateNew(),
+      manualSave:()=>{ this.setState({ screen:'create', activeId:null, form:{ venue:'', floor:'', zone:'', bay:'', vehicle:'', note:'', photo:false, located:true, locating:false, coords:'—', error:false, isEdit:false } }); },
+      closeNav:()=>this.setState({navOpen:false}),
+      navArrived:()=>{ if(navSpot) this.markFound(navSpot.id); },
+    };
+  }
+}
+</script>
+</body>
+</html>

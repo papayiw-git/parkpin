@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,'Noto Sans Thai',system-ui,sans-serif;background:#0C0B0A;color:#F4F1EA;-webkit-font-smoothing:antialiased}
+  input,textarea,button{font-family:inherit}
+  .pp-scroll::-webkit-scrollbar{width:0}
+  @keyframes ppb-pulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.7);opacity:0}100%{opacity:0}}
+  @keyframes ppb-sheet{from{transform:translateY(70%)}to{transform:translateY(0)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;display:flex;align-items:flex-start;justify-content:center;background:#0C0B0A;padding:0">
+  <div style="width:100%;max-width:402px;min-height:100vh;background:#131210;position:relative;overflow:hidden;box-shadow:0 30px 90px -30px rgba(0,0,0,.7)">
+
+    <!-- ========= FULL-BLEED MAP (home + navigate share this) ========= -->
+    <sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;inset:0;background:#1A1816">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 38px,#211E1A 38px 39px),repeating-linear-gradient(90deg,transparent 0 44px,#211E1A 44px 45px)"></div>
+        <div style="position:absolute;left:0;right:0;top:46%;height:30px;transform:translateY(-50%);background:#26221C"></div>
+        <div style="position:absolute;top:0;bottom:0;left:36%;width:26px;background:#26221C"></div>
+        <div style="position:absolute;top:0;bottom:0;left:72%;width:18px;background:#221F1A"></div>
+        <svg width="100%" height="100%" viewBox="0 0 402 880" preserveAspectRatio="none" style="position:absolute;inset:0" aria-hidden="true"><path d="M150 690 C 250 690, 230 430, 250 360" fill="none" stroke="#FF6B2C" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/></svg>
+        <div style="position:absolute;left:37%;top:78%;width:16px;height:16px;border-radius:50%;background:#3B82F6;border:3px solid #131210;box-shadow:0 0 0 6px rgba(59,130,246,.25);transform:translate(-50%,-50%)"></div>
+        <div style="position:absolute;left:62%;top:41%;transform:translate(-50%,-100%)">
+          <div style="position:absolute;left:50%;bottom:-2px;width:34px;height:34px;border-radius:50%;background:#FF6B2C;transform:translate(-50%,0);animation:ppb-pulse 2s ease-out infinite"></div>
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="#FF6B2C" stroke="#131210" stroke-width="1.4" stroke-linejoin="round" style="position:relative;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#131210" stroke="none"/></svg>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ========= TOP FLOATING BAR ========= -->
+    <div style="position:absolute;left:0;right:0;top:0;z-index:10;padding:46px 18px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <sc-if value="{{ isNavigate }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goHome }}" aria-label="{{ txt.back }}" style="width:44px;height:44px;border-radius:14px;border:none;background:rgba(19,18,16,.82);backdrop-filter:blur(8px);color:#F4F1EA;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        </sc-if>
+        <sc-if value="{{ showBrand }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:9px;background:rgba(19,18,16,.82);backdrop-filter:blur(8px);padding:8px 14px 8px 9px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.5)">
+            <div style="width:30px;height:30px;border-radius:9px;background:#FF6B2C;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#131210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div style="font-weight:800;font-size:17px;letter-spacing:-.02em">ParkPin</div>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;background:rgba(19,18,16,.82);backdrop-filter:blur(8px);border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.5)">
+          <button onClick="{{ setThai }}" aria-label="ไทย" style="{{ langThStyle }}">TH</button>
+          <button onClick="{{ setEng }}" aria-label="English" style="{{ langEnStyle }}">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= HOME BOTTOM SHEET ========= -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;z-index:12;background:#1B1916;border-radius:26px 26px 0 0;border-top:1px solid #322E27;padding:10px 20px 26px;box-shadow:0 -16px 40px rgba(0,0,0,.5)">
+        <div style="width:42px;height:5px;border-radius:3px;background:#3A352D;margin:6px auto 16px"></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#FF6B2C;box-shadow:0 0 0 4px rgba(255,107,44,.18)"></span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF6B2C">{{ txt.parked_now }}</span>
+          <span style="margin-left:auto;font-size:12px;color:#8B867B">{{ ago }}</span>
+        </div>
+        <div style="font-size:25px;font-weight:800;letter-spacing:-.01em;line-height:1.45">{{ spot.venue }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <div style="display:flex;align-items:center;gap:7px;background:#26231E;border:1px solid #322E27;border-radius:11px;padding:9px 13px;font-size:14px;font-weight:600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A39E92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18 8.58 4.29a1 1 0 0 1 0 1.79l-8.58 4.29a2 2 0 0 1-1.66 0L2.59 8.26a1 1 0 0 1 0-1.79l8.58-4.29a2 2 0 0 1 1.66 0Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/></svg>{{ spot.floor }}</div>
+          <div style="display:flex;align-items:center;gap:7px;background:#26231E;border:1px solid #322E27;border-radius:11px;padding:9px 13px;font-size:14px;font-weight:600"><span style="width:11px;height:11px;border-radius:3px;background:#EC4899"></span>{{ spot.zone }}</div>
+          <div style="display:flex;align-items:center;gap:7px;background:#26231E;border:1px solid #322E27;border-radius:11px;padding:9px 13px;font-size:14px;font-weight:600">{{ spot.bay }}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:14px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#8B867B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span style="color:#F4F1EA;font-weight:600">{{ spot.dist }}</span><span>·</span><span>{{ spot.id }}</span>
+        </div>
+        <button onClick="{{ goNavigate }}" style="margin-top:18px;width:100%;height:60px;border:none;border-radius:17px;background:#FF6B2C;color:#131210;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 30px -8px rgba(255,107,44,.55)">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="#131210" stroke="#131210" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>{{ txt.navigate }}</button>
+        <button onClick="{{ goSave }}" style="margin-top:11px;width:100%;height:54px;border:1px solid #322E27;border-radius:17px;background:transparent;color:#F4F1EA;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>{{ txt.save_new }}</button>
+      </div>
+    </sc-if>
+
+    <!-- ========= NAVIGATE BOTTOM SHEET ========= -->
+    <sc-if value="{{ isNavigate }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;z-index:12;background:#1B1916;border-radius:26px 26px 0 0;border-top:1px solid #322E27;padding:10px 20px 26px;box-shadow:0 -16px 40px rgba(0,0,0,.5)">
+        <div style="width:42px;height:5px;border-radius:3px;background:#3A352D;margin:6px auto 16px"></div>
+        <div style="display:flex;align-items:baseline;gap:10px">
+          <div style="font-size:42px;font-weight:800;color:#FF6B2C;letter-spacing:-.02em;line-height:1">{{ spot.dist }}</div>
+          <div style="font-size:14px;color:#A39E92">{{ walkTime }}</div>
+        </div>
+        <div style="font-size:13.5px;color:#A39E92;line-height:1.85;margin-top:8px">{{ navTarget }}</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column">
+          <sc-for list="{{ steps }}" as="step" hint-placeholder-count="3">
+            <div style="display:flex;gap:13px;align-items:flex-start;padding:9px 0">
+              <div style="width:28px;height:28px;flex:none;border-radius:50%;background:#26231E;border:2px solid #FF6B2C;color:#FF6B2C;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700">{{ step.n }}</div>
+              <div style="font-size:13.5px;line-height:1.85;padding-top:3px;color:#E7E2D8">{{ step.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{ arrived }}" style="margin-top:14px;width:100%;height:58px;border:none;border-radius:16px;background:#2FA76B;color:#08130D;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#08130D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.arrived }}</button>
+      </div>
+    </sc-if>
+
+    <!-- ========= SAVE SHEET (full dark) ========= -->
+    <sc-if value="{{ isSave }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:14;background:#131210;display:flex;flex-direction:column">
+        <div style="padding:46px 20px 0;display:flex;align-items:center;gap:12px">
+          <button onClick="{{ goHome }}" aria-label="{{ txt.back }}" style="width:42px;height:42px;border-radius:13px;border:1px solid #322E27;background:#1B1916;color:#F4F1EA;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+          <div style="font-size:20px;font-weight:800">{{ txt.title_new }}</div>
+        </div>
+        <div class="pp-scroll" style="flex:1;overflow-y:auto;padding:20px 20px 20px">
+          <div style="display:flex;align-items:center;gap:12px;background:#231A14;border:1px solid #4A3320;border-radius:15px;padding:14px">
+            <div style="width:36px;height:36px;flex:none;border-radius:10px;background:#FF6B2C;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#131210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:700">{{ txt.gps_located }}</div><div style="font-size:12px;color:#A39E92;font-family:ui-monospace,Menlo,monospace;line-height:1.8">13.7466, 100.5396 · GPS ±6 m</div></div>
+          </div>
+
+          <button onClick="{{ togglePhoto }}" style="margin-top:14px;width:100%;height:120px;border:1.5px dashed #3A352D;border-radius:15px;background:#1B1916;color:#A39E92;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden">
+            <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#2A2620 0 16px,#231F1A 16px 32px)"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);background:#332E27"></div>
+              <div style="position:relative;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8B867B">{{ txt.photo_sample }}</div>
+            </sc-if>
+            <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span style="font-size:13.5px;font-weight:600">{{ txt.photo_add }}</span>
+            </sc-if>
+          </button>
+
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px">
+            <label style="display:block"><span style="font-size:12.5px;font-weight:600;color:#A39E92">{{ txt.venue }}</span>
+              <input value="เซ็นทรัลเวิลด์" readonly style="margin-top:7px;width:100%;height:52px;border:1px solid #322E27;border-radius:13px;background:#1B1916;padding:0 15px;font-size:15px;color:#F4F1EA" /></label>
+            <div style="display:flex;gap:12px">
+              <label style="flex:1"><span style="font-size:12.5px;font-weight:600;color:#A39E92">{{ txt.floor }}</span>
+                <input value="B2" readonly style="margin-top:7px;width:100%;height:52px;border:1px solid #322E27;border-radius:13px;background:#1B1916;padding:0 15px;font-size:15px;color:#F4F1EA" /></label>
+              <label style="flex:1"><span style="font-size:12.5px;font-weight:600;color:#A39E92">{{ txt.zone }}</span>
+                <input value="{{ zoneVal }}" readonly style="margin-top:7px;width:100%;height:52px;border:1px solid #322E27;border-radius:13px;background:#1B1916;padding:0 15px;font-size:15px;color:#F4F1EA" /></label>
+            </div>
+            <label style="display:block"><span style="font-size:12.5px;font-weight:600;color:#A39E92">{{ txt.note }}</span>
+              <textarea readonly style="margin-top:7px;width:100%;height:74px;border:1px solid #322E27;border-radius:13px;background:#1B1916;padding:13px 15px;font-size:15px;color:#F4F1EA;resize:none;line-height:1.85">{{ noteVal }}</textarea></label>
+          </div>
+        </div>
+        <div style="padding:14px 20px 26px;border-top:1px solid #322E27;background:#131210">
+          <button onClick="{{ goHome }}" style="width:100%;height:60px;border:none;border-radius:17px;background:#FF6B2C;color:#131210;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 30px -8px rgba(255,107,44,.55)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#131210" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ txt.save_cta }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:402,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  T = {
+    th:{ back:'กลับ', parked_now:'จอดอยู่ตอนนี้', navigate:'นำทางกลับรถ', save_new:'บันทึกที่จอดใหม่',
+      title_new:'บันทึกที่จอด', gps_located:'ระบุตำแหน่งแล้ว', photo_add:'แตะเพื่อถ่ายรูปจุดสังเกต', photo_sample:'ตัวอย่างรูปเสาที่จอด',
+      venue:'สถานที่', floor:'ชั้น', zone:'โซน', note:'โน้ตช่วยจำ', save_cta:'บันทึกที่จอด', arrived:'ถึงรถแล้ว' },
+    en:{ back:'Back', parked_now:'Parked now', navigate:'Navigate to car', save_new:'Save a new spot',
+      title_new:'Save parking', gps_located:'Location found', photo_add:'Tap to add a landmark photo', photo_sample:'Sample of your pillar photo',
+      venue:'Place', floor:'Floor', zone:'Zone', note:'Memory note', save_cta:'Save spot', arrived:"I'm at my car" }
+  };
+  DATA = {
+    venue:{th:'เซ็นทรัลเวิลด์',en:'CentralWorld'}, floor:'B2', zone:{th:'โซนชมพู',en:'Pink Zone'}, bay:{th:'เสา B2-14',en:'Pillar B2-14'},
+    id:'PP-2606-0142', dist:{th:'180 ม.',en:'180 m'}, ago:{th:'42 นาทีที่แล้ว',en:'42 min ago'},
+    note:{th:'ใกล้ลิฟต์แก้วฝั่ง Zen ตรงข้ามร้านกาแฟ เดินเข้าทางประตู 3',en:'Near the glass lift by Zen, opposite the coffee shop. Enter via door 3.'}
+  };
+  state={ lang:'th', screen:'home', photo:false };
+  pick(v){ return (v&&typeof v==='object')?(v[this.state.lang]??v.th):v; }
+  renderVals(){
+    const st=this.state, T=this.T[st.lang], d=this.DATA, lang=st.lang;
+    const seg=(on)=>'border:none;cursor:pointer;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;'+(on?'background:#FF6B2C;color:#131210':'background:transparent;color:#A39E92');
+    const steps = lang==='th' ? [
+      {n:'1',text:'ออกจากลิฟต์ฝั่งทิศเหนือ แล้วเลี้ยวขวาเข้าลานจอด'},
+      {n:'2',text:'เดินตรงไปตามโซนชมพูประมาณ 60 เมตร ผ่านช่องจอดฝั่งซ้าย'},
+      {n:'3',text:'รถจอดอยู่ที่เสา B2-14 ทางซ้ายมือ สังเกตรูปจุดสังเกตที่ถ่ายไว้'}
+    ] : [
+      {n:'1',text:'Exit the lift on the north side and turn right into the lot.'},
+      {n:'2',text:'Walk straight along the Pink Zone for about 60 m, bays on your left.'},
+      {n:'3',text:'Your car is at Pillar B2-14 on the left — match your landmark photo.'}
+    ];
+    return {
+      txt:T, lang,
+      isHome:st.screen==='home', isNavigate:st.screen==='navigate', isSave:st.screen==='save',
+      showMap: st.screen==='home'||st.screen==='navigate',
+      showBrand: st.screen!=='navigate',
+      spot:{ venue:this.pick(d.venue), floor:d.floor, zone:this.pick(d.zone), bay:this.pick(d.bay), id:d.id, dist:this.pick(d.dist) },
+      ago:this.pick(d.ago),
+      walkTime: lang==='th'?'เดินประมาณ 3 นาที':'about 3 min walk',
+      navTarget: lang==='th'?('ปลายทาง: เซ็นทรัลเวิลด์ · B2 · โซนชมพู'):('Destination: CentralWorld · B2 · Pink Zone'),
+      steps,
+      zoneVal:this.pick(d.zone), noteVal:this.pick(d.note),
+      photo:st.photo, noPhoto:!st.photo,
+      langThStyle:seg(lang==='th'), langEnStyle:seg(lang==='en'),
+      setThai:()=>this.setState({lang:'th'}), setEng:()=>this.setState({lang:'en'}),
+      goHome:()=>this.setState({screen:'home'}), goNavigate:()=>this.setState({screen:'navigate'}),
+      goSave:()=>this.setState({screen:'save',photo:false}), arrived:()=>this.setState({screen:'home'}),
+      togglePhoto:()=>this.setState(s=>({photo:!s.photo}))
+    };
+  }
+}
+</script>
+</body>
+</html>
