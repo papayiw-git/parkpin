@@ -11,6 +11,8 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 
 ## Screenshots
 
+![ParkPin design overview](screenshots/parkpin-design-overview.png)
+
 | Direction A: working app | Direction B: design mockup |
 | --- | --- |
 | ![ParkPin Direction A](screenshots/parkpin-direction-a.png) | ![ParkPin Direction B](screenshots/parkpin-direction-b.png) |

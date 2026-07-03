@@ -11,6 +11,8 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 
 ## ภาพประกอบ
 
+![ParkPin design overview](screenshots/parkpin-design-overview.png)
+
 | แบบ A: แอปหลักที่ทำงานได้ | แบบ B: design mockup |
 | --- | --- |
 | ![ParkPin แบบ A](screenshots/parkpin-direction-a.png) | ![ParkPin แบบ B](screenshots/parkpin-direction-b.png) |
