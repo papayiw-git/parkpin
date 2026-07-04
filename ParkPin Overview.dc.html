@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,'Noto Sans Thai',system-ui,sans-serif;background:#E7E3DA;color:#17150F;-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+
+<div style="min-width:100%;padding:56px 60px 90px;background:radial-gradient(140% 80% at 50% -10%,#F4F2EC 0%,#E7E3DA 55%,#DBD6CB 100%)">
+
+  <!-- board header -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;max-width:1600px;margin:0 auto 6px">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:13px;background:#17150F;display:flex;align-items:center;justify-content:center">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div style="font-weight:800;font-size:24px;letter-spacing:-.02em">ParkPin</div>
+        <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C23E0E;background:#FFF1EA;padding:5px 11px;border-radius:999px;margin-left:2px">{{ txt.tag }}</span>
+      </div>
+      <h1 style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin:20px 0 0">{{ txt.title }}</h1>
+      <p style="font-size:15.5px;line-height:1.9;color:#57534A;margin:10px 0 0;max-width:60ch">{{ txt.sub }}</p>
+    </div>
+    <div style="display:flex;align-items:center;background:#EAE6DD;border-radius:999px;padding:4px;flex:none">
+      <button onClick="{{ setThai }}" aria-label="ภาษาไทย" style="{{ langThStyle }}">TH</button>
+      <button onClick="{{ setEng }}" aria-label="English" style="{{ langEnStyle }}">EN</button>
+    </div>
+  </div>
+
+  <!-- frames -->
+  <div style="display:flex;flex-wrap:wrap;gap:52px 44px;justify-content:center;max-width:1600px;margin:44px auto 0">
+    <sc-for list="{{ frames }}" as="frame" hint-placeholder-count="7">
+      <div style="display:flex;flex-direction:column;align-items:center;width:392px">
+        <div style="display:flex;align-items:center;gap:10px;align-self:flex-start;margin:0 0 16px 6px">
+          <span style="width:30px;height:30px;border-radius:9px;background:#17150F;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ frame.num }}</span>
+          <div>
+            <div style="font-size:15px;font-weight:700;line-height:1.4">{{ frame.title }}</div>
+            <div style="font-size:12.5px;color:#8B867B;line-height:1.55">{{ frame.desc }}</div>
+          </div>
+        </div>
+        <div style="width:392px;height:812px;background:#0C0B0A;border-radius:46px;padding:11px;box-shadow:0 34px 70px -28px rgba(23,21,15,.55);flex:none">
+          <div style="width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#F6F4EF">
+            <dc-import name="ParkPin" embed="true" force-screen="{{ frame.screen }}" force-lang="{{ lang }}" hint-size="100%,100%" style="position:absolute;inset:0;width:100%;height:100%"></dc-import>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="text-align:center;font-size:13px;color:#8B867B;line-height:1.9;margin:64px auto 0;max-width:56ch">{{ txt.foot }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  T = {
+    th:{
+      tag:'ภาพรวมหน้าจอ',
+      title:'ทุกหน้าจอของ ParkPin ในมุมมองเดียว',
+      sub:'ทั้ง 7 หน้าจอหลักของแอปจำที่จอด เรียงให้เห็นภาพรวมพร้อมกัน สลับภาษาได้ที่มุมขวาบน ส่วนไฟล์ ParkPin.dc.html คือแอปเดียวกันแบบกดใช้งานต่อเนื่องได้จริง',
+      foot:'ทุกเฟรมเป็นคอมโพเนนต์เดียวกับแอปจริง เปลี่ยนภาษาที่นี่แล้วทุกหน้าจอเปลี่ยนตาม',
+      f:[
+        {num:'1',title:'หน้าแนะนำแอป',desc:'บอกคุณค่าและปุ่มเริ่มใช้งาน',screen:'onboarding'},
+        {num:'2',title:'หน้าหลัก',desc:'ที่จอดปัจจุบัน + ประวัติล่าสุด',screen:'home'},
+        {num:'3',title:'รายละเอียดที่จอด',desc:'ข้อมูลครบ รูป โน้ต และหลักฐาน',screen:'detail'},
+        {num:'4',title:'นำทางกลับรถ',desc:'ระยะทางและขั้นตอนเดินกลับ',screen:'navigate'},
+        {num:'5',title:'บันทึก / แก้ไข',desc:'ฟอร์มเก็บที่จอดพร้อม GPS',screen:'create'},
+        {num:'6',title:'สถานะว่าง',desc:'เมื่อยังไม่มีที่จอดที่บันทึกไว้',screen:'empty'},
+        {num:'7',title:'ข้อผิดพลาด',desc:'เปิดตำแหน่งไม่ได้ + ทางแก้',screen:'error'}
+      ]
+    },
+    en:{
+      tag:'Screen overview',
+      title:'Every ParkPin screen, side by side',
+      sub:'All 7 core screens of the park-spot memo app laid out together. Switch language top-right. The ParkPin.dc.html file is the same app as one continuous, tappable flow.',
+      foot:'Each frame is the same component as the live app — switch language here and every screen follows.',
+      f:[
+        {num:'1',title:'Onboarding',desc:'Value proposition and get-started',screen:'onboarding'},
+        {num:'2',title:'Home',desc:'Active spot + recent history',screen:'home'},
+        {num:'3',title:'Spot detail',desc:'Full info, photo, note and proof',screen:'detail'},
+        {num:'4',title:'Navigate back',desc:'Distance and walk-back steps',screen:'navigate'},
+        {num:'5',title:'Save / edit',desc:'Capture form with auto GPS',screen:'create'},
+        {num:'6',title:'Empty state',desc:'When nothing is saved yet',screen:'empty'},
+        {num:'7',title:'Error',desc:'Location blocked + recovery',screen:'error'}
+      ]
+    }
+  };
+  state={ lang:'th' };
+  renderVals(){
+    const st=this.state, T=this.T[st.lang];
+    const seg=(on)=>'border:none;cursor:pointer;font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;'+(on?'background:#17150F;color:#fff':'background:transparent;color:#8B867B');
+    return {
+      txt:T, lang:st.lang, frames:T.f,
+      langThStyle:seg(st.lang==='th'), langEnStyle:seg(st.lang==='en'),
+      setThai:()=>this.setState({lang:'th'}), setEng:()=>this.setState({lang:'en'})
+    };
+  }
+}
+</script>
+</body>
+</html>

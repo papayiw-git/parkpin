@@ -22,6 +22,7 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 | ไฟล์ | ใช้ทำอะไร | จำเป็นต่อการรัน |
 | --- | --- | --- |
 | `ParkPin.dc.html` | แบบ A prototype หลักที่มี UI สองภาษา interaction จริง เก็บข้อมูลใน localStorage และมี flow บันทึกที่จอด แก้ไข นำทางกลับ และทำเครื่องหมายว่าพบรถแล้ว | ใช่ |
+| `ParkPin Overview.dc.html` | บอร์ดรวมหลายหน้าจอหลักของ ParkPin ใช้สำหรับส่งต่อดีไซน์และสร้างภาพประกอบ README | ไม่บังคับ |
 | `ParkPin Direction B.dc.html` | แบบ B design mockup ไฮไฟอีกทิศทางหนึ่ง โทนมืด เน้นแผนที่และ bottom sheet | ไม่บังคับ |
 | `support.js` | runtime สำหรับเปิดไฟล์ `.dc.html` ต้องอยู่ในโฟลเดอร์เดียวกัน | ใช่ |
 | `README.md` / `README.th.md` | เอกสารภาษาอังกฤษและภาษาไทย | ไม่ |
@@ -37,7 +38,7 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 
 ## วิธีรัน
 
-1. เก็บ `ParkPin.dc.html`, `ParkPin Direction B.dc.html` และ `support.js` ไว้ในโฟลเดอร์เดียวกัน
+1. เก็บ `ParkPin.dc.html`, `ParkPin Overview.dc.html`, `ParkPin Direction B.dc.html` และ `support.js` ไว้ในโฟลเดอร์เดียวกัน
 2. เปิด `ParkPin.dc.html` ด้วยเบราว์เซอร์รุ่นใหม่
 3. หากต้องการให้โหลด font และ runtime นิ่งที่สุด ให้ serve โฟลเดอร์ด้วย static server
 

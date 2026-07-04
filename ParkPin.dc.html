@@ -26,7 +26,7 @@
 </style>
 </helmet>
 
-<div style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:28px 0;background:radial-gradient(120% 90% at 50% -10%,#F6F4EF 0%,#E7E3DA 60%,#DED9CF 100%)">
+<div style="{{ wrapStyle }}">
 
   <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
   <div style="flex:1;max-width:560px;padding:72px 56px;display:flex;flex-direction:column;justify-content:center;gap:30px">
@@ -56,7 +56,7 @@
   </div>
   </sc-if>
 
-  <div style="width:100%;max-width:402px;height:min(844px,calc(100vh - 56px));background:#F6F4EF;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 90px -30px rgba(23,21,15,.45);overflow:hidden;border-radius:30px">
+  <div style="{{ phoneStyle }}">
 
     <!-- status bar -->
     <div style="height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px;font-weight:600;color:#17150F">
@@ -475,7 +475,7 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:402,&quot;height&quot;:860}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:402,&quot;height&quot;:860},&quot;forceScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;onboarding&quot;,&quot;home&quot;,&quot;empty&quot;,&quot;detail&quot;,&quot;create&quot;,&quot;navigate&quot;,&quot;error&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;forceLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;th&quot;,&quot;en&quot;],&quot;default&quot;:&quot;th&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;embed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   T = {
     th: {
@@ -543,6 +543,7 @@ class Component extends DCLogic {
   state = { lang:'th', screen:'onboarding', spots:[], activeId:null, navId:null, form:null, toast:null, vw:(typeof window!=='undefined'?window.innerWidth:402) };
 
   componentDidMount(){
+    if(this.props.forceScreen){ this.setupForced(this.props.forceScreen); return; }
     try {
       const lang = localStorage.getItem('parkpin.lang'); if(lang) this.setState({lang});
       const raw = localStorage.getItem('parkpin.spots');
@@ -553,6 +554,24 @@ class Component extends DCLogic {
     } catch(e){ this.setState({ spots:this.seed() }); }
     this._onResize = ()=>this.setState({vw:window.innerWidth});
     window.addEventListener('resize', this._onResize);
+  }
+
+  componentDidUpdate(prev){
+    if(this.props.forceScreen && (prev.forceLang!==this.props.forceLang || prev.forceScreen!==this.props.forceScreen)){
+      this.setupForced(this.props.forceScreen);
+    }
+  }
+
+  setupForced(screen){
+    const lang = this.props.forceLang || 'th';
+    const spots = this.seed();
+    const patch = { lang, spots };
+    if(screen==='empty'){ patch.spots=[]; patch.screen='home'; }
+    else if(screen==='detail'){ patch.screen='detail'; patch.activeId='PP-2606-0142'; }
+    else if(screen==='navigate'){ patch.screen='home'; patch.navOpen=true; patch.navId='PP-2606-0142'; }
+    else if(screen==='create'){ patch.screen='create'; patch.activeId=null; patch.form={ venue:lang==='th'?'เซ็นทรัลเวิลด์':'CentralWorld', floor:'B2', zone:lang==='th'?'โซนชมพู':'Pink Zone', bay:'', vehicle:'', note:lang==='th'?'ใกล้ลิฟต์แก้วฝั่ง Zen ตรงข้ามร้านกาแฟ':'Near the glass lift by Zen, opposite the coffee shop', photo:true, located:true, locating:false, coords:'13.7466, 100.5396', error:false, isEdit:false }; }
+    else { patch.screen=screen; }
+    this.setState(patch);
   }
   componentWillUnmount(){ if(this._onResize) window.removeEventListener('resize', this._onResize); }
 
@@ -700,13 +719,20 @@ class Component extends DCLogic {
     const detail=fmtAll.find(s=>s.id===st.activeId)||null;
     const navSpot=st.spots.find(s=>s.id===st.navId)||st.spots.find(s=>s.status==='active')||null;
     const fnav=navSpot?this.format(navSpot):null;
-    const isDesktop=st.vw>=900;
+    const embed=!!this.props.embed;
+    const isDesktop=!embed && st.vw>=900;
     const f=st.form;
+    const wrapStyle = embed
+      ? 'width:100%;height:100%;display:flex;align-items:stretch;justify-content:center;background:#F6F4EF'
+      : 'min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:28px 0;background:radial-gradient(120% 90% at 50% -10%,#F6F4EF 0%,#E7E3DA 60%,#DED9CF 100%)';
+    const phoneStyle = embed
+      ? 'width:100%;max-width:402px;height:100%;background:#F6F4EF;position:relative;display:flex;flex-direction:column;overflow:hidden'
+      : 'width:100%;max-width:402px;height:min(844px,calc(100vh - 56px));background:#F6F4EF;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 90px -30px rgba(23,21,15,.45);overflow:hidden;border-radius:30px';
 
     const langSeg=(on)=>'border:none;cursor:pointer;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;'+(on?'background:#17150F;color:#fff':'background:transparent;color:#8B867B');
 
     return {
-      txt:T, isDesktop, lang,
+      txt:T, isDesktop, lang, wrapStyle, phoneStyle,
       isOnboarding:st.screen==='onboarding',
       isHome:st.screen==='home' && st.spots.length>0,
       isEmpty:st.screen==='home' && st.spots.length===0,

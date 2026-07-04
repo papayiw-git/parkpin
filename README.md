@@ -22,6 +22,7 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 | File | Purpose | Required to run |
 | --- | --- | --- |
 | `ParkPin.dc.html` | Direction A, the working single-flow prototype with bilingual UI, interactions, localStorage persistence, walk-back guidance, and save/edit/found flows. | Yes |
+| `ParkPin Overview.dc.html` | Multi-screen overview board used to show the main ParkPin states together for design handoff and README screenshot generation. | Optional |
 | `ParkPin Direction B.dc.html` | Direction B, a hi-fi alternative design mockup with a dark, map-first, bottom-sheet direction. | Optional |
 | `support.js` | Runtime required by the `.dc.html` files. Keep it in the same folder. | Yes |
 | `README.md` / `README.th.md` | English and Thai documentation. | No |
@@ -37,7 +38,7 @@ Release: https://github.com/papayiw-git/parkpin/releases/tag/v0.1.0
 
 ## How To Run
 
-1. Keep `ParkPin.dc.html`, `ParkPin Direction B.dc.html`, and `support.js` in the same folder.
+1. Keep `ParkPin.dc.html`, `ParkPin Overview.dc.html`, `ParkPin Direction B.dc.html`, and `support.js` in the same folder.
 2. Open `ParkPin.dc.html` in a modern browser.
 3. For the most reliable font/runtime loading, serve the folder with a static server.
 
